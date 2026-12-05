@@ -196,8 +196,17 @@ export function App() {
         conversationSummary: recentSummary,
       });
 
-      const { analysis, wasGuardrailBlocked } = result;
+      const { analysis, wasGuardrailBlocked, fallbackNotice } = result;
       const newMessages: CoachMessage[] = [];
+
+      if (fallbackNotice) {
+        newMessages.push({
+          id: makeMessageId('notice'),
+          role: 'system',
+          content: fallbackNotice,
+          timestamp: formatTimeNow(),
+        });
+      }
 
       if (analysis.guardrailRefusal) {
         newMessages.push({

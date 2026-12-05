@@ -188,6 +188,22 @@ export function SocraticCoachPanel({
             );
           }
 
+          if (msg.role === 'system') {
+            return (
+              <div
+                key={msg.id}
+                role="status"
+                className="rounded-lg border border-[#E4E4E7] bg-[#FEF3C7] p-3 text-xs text-[#92400E]"
+              >
+                <div className="mb-1 flex items-center justify-between gap-2 font-semibold">
+                  <span>Coach Runtime Notice</span>
+                  <span>{msg.timestamp}</span>
+                </div>
+                <p className="leading-relaxed">{msg.content}</p>
+              </div>
+            );
+          }
+
           const isCoach = msg.role === 'coach';
           return (
             <div

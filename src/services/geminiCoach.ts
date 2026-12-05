@@ -29,6 +29,7 @@ export interface CoachExecutionResult {
   usedLiveGemini: boolean;
   wasGuardrailBlocked: boolean;
   blockReasons: string[];
+  fallbackNotice?: string;
 }
 
 const RUNTIME_KEY_STORAGE = 'logicbridge_runtime_gemini_key';
@@ -572,7 +573,7 @@ export async function requestSocraticCoaching(
       wasGuardrailBlocked: validated.wasBlocked,
       blockReasons: validated.reasons,
     };
-  } catch {
+  } catch (error) {
     const fallback = runDemoCoach({
       ...input,
       code: safeCode,
@@ -580,11 +581,16 @@ export async function requestSocraticCoaching(
       studentMessage: safeMessage,
     });
     const validated = validateCoachResponse(fallback, safeMessage);
+    const reasonText =
+      error instanceof Error && error.message
+        ? error.message
+        : 'Gemini API request failed';
     return {
       analysis: validated.analysis,
       usedLiveGemini: false,
       wasGuardrailBlocked: validated.wasBlocked,
       blockReasons: validated.reasons,
+      fallbackNotice: `Live Gemini call could not complete (${reasonText}); switched cleanly to Demo Coach Mode for this turn.`,
     };
   }
 }

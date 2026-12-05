@@ -28,7 +28,18 @@ npm test
 npm run build
 ```
 
-## Cloud Run Deployment
+## Public Deployment (GitHub Pages / Vercel / Cloud Run)
+
+### Option 1: GitHub Pages (Included Workflow)
+1. Push `main` to GitHub (`https://github.com/pulkitkumarmle-lang/Project1`).
+2. In your GitHub repo, open **Settings -> Pages** and set **Source** to **GitHub Actions**.
+3. *(Optional for Gemini Live for all visitors)* Open **Settings -> Secrets and variables -> Actions** and add a repository secret named `VITE_GEMINI_API_KEY`.
+4. Every push to `main` automatically runs tests, builds `dist/`, and publishes to `https://<username>.github.io/<repo>/`.
+
+### Option 2: Vercel (1-Click Import)
+Import this GitHub repository on [vercel.com/new](https://vercel.com/new) and optionally add `VITE_GEMINI_API_KEY` in Environment Variables.
+
+### Option 3: Google Cloud Run (Docker)
 
 ```bash
 docker build -t logicbridge .
